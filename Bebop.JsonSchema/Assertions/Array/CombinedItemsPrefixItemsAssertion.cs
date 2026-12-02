@@ -42,7 +42,7 @@ internal sealed class CombinedItemsPrefixItemsAssertion(JsonSchema[] prefixItems
             i++;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }

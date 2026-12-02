@@ -54,7 +54,7 @@ internal sealed class ContainsAssertion(JsonSchema schema, int? minContains, int
             return false;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }
@@ -94,7 +94,7 @@ internal sealed class ContainsAssertion(JsonSchema schema, int? minContains, int
             i++;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }
@@ -130,7 +130,7 @@ internal sealed class ContainsAssertion(JsonSchema schema, int? minContains, int
         if (!isValid)
             errorCollection.AddError($"Array contains less than {min} valid items", element);
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }
@@ -159,7 +159,7 @@ internal sealed class ContainsAssertion(JsonSchema schema, int? minContains, int
             i++;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }

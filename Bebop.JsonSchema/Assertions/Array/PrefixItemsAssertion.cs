@@ -33,7 +33,7 @@ internal sealed class PrefixItemsAssertion(JsonSchema[] schemas) : Assertion
             i++;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }

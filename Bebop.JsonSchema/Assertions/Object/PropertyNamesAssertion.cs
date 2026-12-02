@@ -71,13 +71,9 @@ internal sealed class PropertyNamesAssertion(JsonSchema schema) : Assertion
     {
         using var rental = Pool.RentArray<byte>(name.Length + 2);
         rental.Add((byte)'"');
-        foreach (var b in name)
-        {
-            rental.Add(b);
-        }
-
+        rental.Add(name);
         rental.Add((byte)'"');
-        return JsonElement.Parse(rental.AsSpan());
+        return JsonElement.Parse(rental.AsReadOnlySpan());
     }
 #endif
 
