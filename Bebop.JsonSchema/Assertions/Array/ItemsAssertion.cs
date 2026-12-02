@@ -33,7 +33,7 @@ internal sealed class ItemsAssertion(JsonSchema schema) : Assertion
             i++;
         }
 
-        foreach (var e in absorptionList.AsSpan())
+        foreach (var e in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(e);
         }

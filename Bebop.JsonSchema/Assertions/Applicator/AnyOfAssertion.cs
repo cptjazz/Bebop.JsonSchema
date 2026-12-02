@@ -28,7 +28,7 @@ internal sealed class AnyOfAssertion(JsonSchema[] schemas) : Assertion
             errorCollection.AddError("Element does not match any schema in 'anyOf' assertion.", element);
         }
 
-        foreach (var es in absorptionList.AsSpan())
+        foreach (var es in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(es);
         }

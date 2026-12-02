@@ -1,4 +1,4 @@
-﻿using System.Buffers;
+using System.Buffers;
 
 namespace Bebop.JsonSchema
 {
@@ -13,18 +13,24 @@ namespace Bebop.JsonSchema
                 array[_position++] = item;
             }
 
+            public void Add(ReadOnlySpan<T> items)
+            {
+                items.CopyTo(array.AsSpan(_position));
+                _position += items.Length;
+            }
+
             public void Dispose()
             {
                 ArrayPool<T>.Shared.Return(array);
             }
 
 #if NET9_0_OR_GREATER
-            public ReadOnlySpan<T> AsSpan()
+            public readonly ReadOnlySpan<T> AsReadOnlySpan()
             {
                 return array.AsSpan(0, _position);
             }
 #else
-            public T[] AsSpan()
+            public readonly T[] AsReadOnlySpan()
             {
                 return array.AsSpan(0, _position).ToArray();
             }

@@ -22,7 +22,7 @@ internal sealed class AllOfAssertion(JsonSchema[] schemas) : Assertion
             }
         }
 
-        foreach (var es in absorptionList.AsSpan())
+        foreach (var es in absorptionList.AsReadOnlySpan())
         {
             evaluationState.Absorb(es);
         }
