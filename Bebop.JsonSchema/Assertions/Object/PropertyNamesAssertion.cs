@@ -1,3 +1,5 @@
+using System.Buffers;
+
 namespace Bebop.JsonSchema.Assertions.Object;
 
 [DebuggerDisplay("{DebuggerDisplay,nq}")]
@@ -16,8 +18,15 @@ internal sealed class PropertyNamesAssertion(JsonSchema schema) : Assertion
 
         foreach (var property in el.EnumerateObject())
         {
-            var p = JsonSerializer.SerializeToElement(property.Name);
-                
+            var buffer = new ArrayBufferWriter<byte>();
+            using (var writer = new Utf8JsonWriter(buffer))
+            {
+                writer.WriteStringValue(property.Name);
+            }
+
+            var p = JsonElement.Parse(buffer.WrittenSpan);
+
+
             if (!await schema.Validate(element.Subitem(in p, property.Name), evaluationState, errorCollection).ConfigureAwait(false))
             {
                 _AddError(element, errorCollection, property);
