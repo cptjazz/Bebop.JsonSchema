@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Aot.Bebop.JsonSchema/Aot.Bebop.JsonSchema.csproj" />
   <Project Path="Benchmarks.Bebop.JsonSchema/Benchmarks.Bebop.JsonSchema.csproj" />
   <Project Path="Bebop.JsonSchema/Bebop.JsonSchema.csproj" />
   <Project Path="Tests.Bebop.JsonSchema/Tests.Bebop.JsonSchema.csproj" />

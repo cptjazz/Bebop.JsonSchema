@@ -47,3 +47,20 @@ jobs:
       with:
         name: test-results-${{ matrix.dotnet-version }}
         path: '**/test-results.trx'
+
+  aot:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '10.0'
+
+    - name: Publish Native AOT smoke test
+      run: dotnet publish Aot.Bebop.JsonSchema -c Release -r linux-x64 -o aot-out
+
+    - name: Run Native AOT smoke test
+      run: ./aot-out/Aot.Bebop.JsonSchema
